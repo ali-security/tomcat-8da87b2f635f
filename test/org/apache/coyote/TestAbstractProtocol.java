@@ -470,7 +470,7 @@ public class TestAbstractProtocol {
 
     /**
      * @return the processor the connection handler currently associates with
-     *         the given connection's socket, if any
+     *         the given connection, if any
      */
     private static Processor getAssociatedProcessor(
             AbstractProtocol.ConnectionHandler<NioChannel> handler, SocketWrapperBase<?> wrapper)
@@ -479,7 +479,7 @@ public class TestAbstractProtocol {
                 AbstractProtocol.ConnectionHandler.class.getDeclaredField("connections");
         connectionsField.setAccessible(true);
         Map<?,?> connections = (Map<?,?>) connectionsField.get(handler);
-        return (Processor) connections.get(wrapper.getSocket());
+        return (Processor) connections.get(wrapper);
     }
 
 
@@ -1153,6 +1153,11 @@ public class TestAbstractProtocol {
                 handler.release(this);
             }
             closed = true;
+        }
+
+        @Override
+        protected void doClose() {
+            // NO-OP
         }
 
         @Override
